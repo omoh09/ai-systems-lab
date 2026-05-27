@@ -1,27 +1,11 @@
-from openai import OpenAI
+from openai import OpenAI, RateLimitError
 import os
 from dotenv import load_dotenv
 load_dotenv()
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-# def generate_doc(prompt: str):
-#     response = client.chat.completions.create(
-#         model="gpt-4o-mini",
-#         messages=[
-#             {
-#                 "role": "system",
-#                 "content": "You generate structured API documentation."
-#             },
-#             {
-#                 "role": "user",
-#                 "content": prompt
-#             }
-#         ],
-#         temperature=0.2
-#     )
-
-#     return response.choices[0].message.content
+MOCK_AI = os.getenv("MOCK_AI", "false").lower() == "true"
 
 def get_client():
     api_key = os.getenv("OPENAI_API_KEY")
@@ -35,13 +19,45 @@ def get_client():
 def generate_doc(prompt: str):
     client = get_client()
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[
-            {"role": "system", "content": "You generate structured API documentation."},
-            {"role": "user", "content": prompt}
-        ],
-        temperature=0.2
-    )
+    if MOCK_AI:
+        return """
+        {
+            "description": "Mock endpoint description",
+            "request_example": {
+                "email": "test@test.com",
+                "password": "123456"
+            },
+            "response_example": {
+                "token": "jwt-token"
+            },
+            "notes": "Mock AI response"
+        }
+        """
 
-    return response.choices[0].message.content
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You generate structured API documentation."
+                },
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            temperature=0.2
+        )
+
+        return response.choices[0].message.content
+
+    except RateLimitError:
+        return """
+        {
+            "description": "Quota exceeded",
+            "request_example": {},
+            "response_example": {},
+            "notes": "OpenAI quota exceeded."
+        }
+        """
