@@ -1,6 +1,6 @@
-# 📘 AI Systems Lab
+# AI Systems Lab
 
-## 🧠 Project 1 — AI API Documentation Generator
+## AI API Documentation Generator
 
 An AI-powered system that converts Swagger/OpenAPI JSON files into clean, human-readable API documentation (MDX format) using Large Language Models.
 
@@ -8,7 +8,7 @@ This is the first project in **AI Systems Lab**, a hands-on engineering lab focu
 
 ---
 
-# 🚀 Overview
+# Overview
 
 APIs are usually well-defined for machines but not always easy for humans to understand.
 
@@ -20,12 +20,12 @@ using AI.
 
 ---
 
-# ✨ Features
+# Features
 
-## 📥 Input
+## Input
 - Swagger/OpenAPI JSON file upload
 
-## 🤖 AI Processing
+## AI Processing
 - Endpoint interpretation using LLMs (OpenAI)
 - Automatic generation of:
   - Endpoint descriptions
@@ -33,12 +33,12 @@ using AI.
   - Response examples
   - Basic usage notes
 
-## 📄 Output
+## Output
 - MDX documentation files
 - Clean API explanations per endpoint
 - Structured developer-friendly format
 
-## ⚙️ System Features
+## System Features
 - FastAPI backend service
 - Modular architecture
 - File-based storage (MVP stage)
@@ -46,7 +46,7 @@ using AI.
 
 ---
 
-# 🏗️ Architecture
+# Architecture
 
 ```text
 Swagger JSON
